@@ -1,6 +1,6 @@
-import "./vendor/libphonenumber-mobile-1.13.17.js";
+import phoneLibrary from "./vendor/libphonenumber-mobile-1.13.17.js";
 
-const { getCountries, getCountryCallingCode, parsePhoneNumberFromString } = globalThis.libphonenumber;
+const { getCountries, getCountryCallingCode, parsePhoneNumberFromString } = phoneLibrary;
 const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
 
 export const defaultCountry = "IN";
