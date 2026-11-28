@@ -21,19 +21,22 @@
   object-position: center bottom;
 }
 
-.solar-photo figcaption {
-  margin-top: 8px;
-  color: var(--muted);
+.photo-credits {
+  margin-top: 14px;
+  color: #d7e3e9;
   font-size: 12px;
-  line-height: 1.5;
 }
 
-.solar-photo--hero figcaption {
-  color: #d5e4ed;
+.photo-credits summary {
+  width: fit-content;
+  cursor: pointer;
 }
 
-.solar-photo figcaption a {
-  color: inherit;
+.photo-credits p {
+  margin: 6px 0 0;
+}
+
+.photo-credits a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
