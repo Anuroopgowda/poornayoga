@@ -21,26 +21,6 @@
   object-position: center bottom;
 }
 
-.photo-credits {
-  margin-top: 14px;
-  color: #d7e3e9;
-  font-size: 12px;
-}
-
-.photo-credits summary {
-  width: fit-content;
-  cursor: pointer;
-}
-
-.photo-credits p {
-  margin: 6px 0 0;
-}
-
-.photo-credits a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 @media (max-width: 800px) {
   .solar-photo--hero img,
   .solar-photo--about img {

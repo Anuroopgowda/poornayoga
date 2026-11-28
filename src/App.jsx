@@ -106,7 +106,7 @@ function App() {
               </div>
             </div>
             <figure className="solar-photo solar-photo--hero">
-              <img src="/industrial-rooftop-solar.jpg" alt="Aerial view of solar panels covering a large industrial roof" width="1280" height="960" decoding="async" fetchPriority="high" />
+              <img src="/industrial-roof-solar-array.jpg" alt="Aerial view of solar panels covering a large industrial roof" width="1280" height="960" decoding="async" fetchPriority="high" />
             </figure>
           </div>
         </section>
@@ -131,7 +131,7 @@ function App() {
 
         <section className="about" id="about"><div className="wrap about-grid">
           <figure className="solar-photo solar-photo--about">
-            <img src="/commercial-rooftop-solar.jpg" alt="Solar panels installed on a commercial storage facility roof" width="1280" height="960" decoding="async" loading="lazy" />
+            <img src="/commercial-roof-solar-array.jpg" alt="Solar panels installed across commercial rooftops" width="1280" height="960" decoding="async" loading="lazy" />
           </figure>
           <div className="about-copy"><div className="eyebrow">About Poornayoga</div><h2>Solar planning starts with how you use your property.</h2><p>Poornayoga Energy Solutions Private Limited plans and installs solar systems for commercial, industrial, and hospitality clients. We support each project from site assessment and system design through installation and commissioning.</p>
             <ul className="ticks"><li>Solutions planned around your site and energy needs</li><li>Clear communication at every project stage</li><li>Focus on quality, safety and responsible execution</li><li>Project planning for commercial, industrial, and hospitality sites</li></ul>
@@ -183,13 +183,7 @@ function App() {
         </div></section>
       </main>
 
-      <footer><div className="wrap foot"><div><a className="brand" href="#home" aria-label="Poornayoga Energy home"><img className="brand-logo" src="/logo.jpg" alt="Poornayoga Energy — Powering a Brighter Tomorrow" /></a><p>© {new Date().getFullYear()} Poornayoga Energy Solutions Private Limited. All rights reserved.</p></div><div className="foot-links"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
-  <details className="wrap photo-credits">
-    <summary>Photo credits</summary>
-    <p>Reference photo by <a href="https://commons.wikimedia.org/wiki/File:Tesla_Tilburg_assembly_plant_roof_solar.jpg">Jakob Härter</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · Cropped to fit</p>
-    <p>Reference photo by <a href="https://commons.wikimedia.org/wiki/File:Commercial_Solar_PV.jpg">Roofjockey</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and cropped to fit</p>
-  </details>
-</footer>
+      <footer><div className="wrap foot"><div><a className="brand" href="#home" aria-label="Poornayoga Energy home"><img className="brand-logo" src="/logo.jpg" alt="Poornayoga Energy — Powering a Brighter Tomorrow" /></a><p>© {new Date().getFullYear()} Poornayoga Energy Solutions Private Limited. All rights reserved.</p></div><div className="foot-links"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></footer>
     </>
   );
 }
