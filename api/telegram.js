@@ -1,7 +1,7 @@
+import { validateEnquiryField, validateMobile } from "../src/enquiry-validation.js";
+
 const MAX_LENGTHS = {
   name: 120,
-  phone: 60,
-  email: 254,
   type: 120,
   message: 3000,
 };
@@ -10,11 +10,6 @@ export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed." });
-  }
-
-  const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-    return res.status(503).json({ error: "Enquiry delivery is not configured yet." });
   }
 
   let data = req.body;
@@ -33,15 +28,24 @@ export default async function handler(req, res) {
   for (const [key, maxLength] of Object.entries(MAX_LENGTHS)) {
     fields[key] = typeof data[key] === "string" ? data[key].trim().slice(0, maxLength) : "";
   }
-  if (!fields.name || !fields.phone) {
-    return res.status(400).json({ error: "Please provide your name and phone number." });
+  const email = typeof data.email === "string" ? data.email.trim() : "";
+  const phone = typeof data.phone === "string" ? data.phone.trim() : "";
+  const mobile = validateMobile(phone, data.country);
+  const error = validateEnquiryField("name", fields.name)
+    || mobile.error
+    || validateEnquiryField("email", email);
+  if (error) return res.status(400).json({ error });
+
+  const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    return res.status(503).json({ error: "Enquiry delivery is not configured yet." });
   }
 
   const text = [
     "New website enquiry",
     `Name: ${fields.name}`,
-    `Phone: ${fields.phone}`,
-    `Email: ${fields.email || "Not provided"}`,
+    `Phone: ${mobile.number}`,
+    `Email: ${email || "Not provided"}`,
     `Project type: ${fields.type || "Not provided"}`,
     `Requirement: ${fields.message || "Not provided"}`,
   ].join("\n");

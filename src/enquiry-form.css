@@ -1,0 +1,165 @@
+.form .form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form .field {
+  min-width: 0;
+}
+
+.form .phone-fields {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 6px 12px;
+}
+
+.phone-fields > .field-error {
+  grid-column: 1 / -1;
+}
+
+.form .country-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce5e9;
+  border-radius: 7px;
+  background: #f4f8f5;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.country-trigger::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.form .country-panel {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(320px, 100%);
+  padding: 8px;
+  border: 1px solid #dce5e9;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 12px 30px #16334a24;
+}
+
+.form .country-panel input {
+  min-height: 44px;
+  padding: 9px 11px;
+}
+
+.country-options {
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 2px;
+}
+
+.country-options button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.country-options button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: #eaf4eb;
+}
+
+.country-options button span:last-child {
+  flex: none;
+  color: var(--muted);
+}
+
+.country-empty {
+  margin: 6px 4px 2px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.form .field-optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.form .field-error {
+  margin: 0;
+  color: #a42620;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.form :is(input, select, textarea):focus,
+.form .country-picker button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.form [aria-invalid="true"] {
+  border-color: #b63830;
+  background: #fff9f8;
+}
+
+.form .btn:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.contact-item a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .form .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form {
+    padding: 20px;
+  }
+
+  .form .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .form {
+    padding: 16px;
+  }
+
+  .form .phone-fields {
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .form .country-trigger {
+    padding-inline: 10px;
+  }
+}

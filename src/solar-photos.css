@@ -1,0 +1,46 @@
+.solar-photo {
+  min-width: 0;
+  margin: 0;
+}
+
+.solar-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.solar-photo--hero img {
+  aspect-ratio: 4 / 3;
+  object-position: 42% center;
+}
+
+.solar-photo--about img {
+  aspect-ratio: 4 / 3;
+  object-position: center bottom;
+}
+
+.solar-photo figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.solar-photo--hero figcaption {
+  color: #d5e4ed;
+}
+
+.solar-photo figcaption a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .solar-photo--hero img,
+  .solar-photo--about img {
+    aspect-ratio: 16 / 10;
+  }
+}
