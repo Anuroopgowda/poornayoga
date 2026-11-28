@@ -41,3 +41,17 @@ footer{background:#071f36;color:#d7e3e9;padding:35px 0}.foot{display:flex;justif
     padding: 8px 0;
   }
 }
+
+@media (min-width: 801px) and (max-width: 980px) {
+  .nav {
+    gap: 14px;
+  }
+
+  .nav .brand-logo {
+    width: 140px;
+  }
+
+  .nav .links {
+    gap: 12px;
+  }
+}

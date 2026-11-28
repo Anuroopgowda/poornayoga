@@ -9,7 +9,7 @@ import "./solar-project-concept.js";
 const services = [
   ["☀", "Solar for Large Hotels", "Solar installations planned around hotel electricity demand, available roof space, and day-to-day operations."],
   ["▦", "Commercial & Industrial Solar", "Solar installations for corporate campuses, warehouses, factories, and other large commercial facilities."],
-  ["⚡", "Solar Design & Installation", "Our designers recommend panel placement and mounting structures for your site. We then coordinate equipment, installation, and commissioning."],
+  ["⚡", "Solar Design & Installation", "We compare ways to use your roof and parking area, then design the panel layout and supporting structures around the needs of your site."],
   ["▤", "Solar System Upgrades", "Discuss system expansion, inverter replacement and improvements to an existing solar setup."],
   ["▣", "Battery Storage", "Explore energy storage options to support backup needs and better energy management."],
   ["♧", "Energy Consultation", "Understand system sizing, site requirements, expected generation and the installation process."],
@@ -18,7 +18,7 @@ const services = [
 const steps = [
   ["01 / DISCOVER", "Understand your needs", "We discuss your electricity usage, goals, budget and site details."],
   ["02 / ASSESS", "Review the site", "Our designers assess roof structure, shading, site access, and electricity demand to find suitable locations for solar."],
-  ["03 / PLAN", "Review your custom design", "Review the recommended panel layout, supporting structures, equipment, pricing, and expected generation before installation."],
+  ["03 / PLAN", "Compare design options", "Review the recommended layout, supporting structures, pricing, and expected generation. See how each option affects usable space and day-to-day operations."],
   ["04 / DELIVER", "Install & commission", "Work is coordinated with appropriately qualified and authorised professionals."],
 ];
 
@@ -82,9 +82,10 @@ function App() {
             <img className="brand-logo" src="/logo.jpg" alt="Poornayoga Energy — Powering a Brighter Tomorrow" />
           </a>
           <nav id="navlinks" className={`links${menuOpen ? " show" : ""}`}>
+            <a href="#project-concept" onClick={closeMenu}>Project Concept</a>
             <a href="#services" onClick={closeMenu}>Services</a>
-            <a href="#about" onClick={closeMenu}>About</a>
             <a href="#process" onClick={closeMenu}>Our Process</a>
+            <a href="#about" onClick={closeMenu}>About</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
           </nav>
           <a className="btn" href="#contact">Get a Quote</a>
@@ -96,9 +97,9 @@ function App() {
         <section className="hero" id="home">
           <div className="wrap hero-grid">
             <div>
-              <div className="eyebrow">Clean energy. Smarter future.</div>
-              <h1>Powering a <span>Brighter</span> Tomorrow.</h1>
-              <p>We design and install solar systems for companies, industrial facilities, and large hotels. Our designers recommend where to place the panels and how to support them based on your property.</p>
+              <div className="eyebrow">Commercial solar design & installation</div>
+              <h1>Make more of your <span>property.</span></h1>
+              <p>For companies, industrial facilities, and large hotels, our designers look for ways to put existing space to work. We compare rooftop layouts, solar parking canopies, and mounting options to recommend a design that fits your electricity needs and how your property operates.</p>
               <div className="hero-actions">
                 <a className="btn" href="#contact">Request a Free Consultation</a>
                 <a className="btn outline" href="#project-concept">Explore a Project Concept</a>
@@ -117,9 +118,16 @@ function App() {
           <div><strong>End-to-End Support</strong><span>From consultation to commissioning</span></div>
         </div></div>
 
+        <solar-project-concept image-src="/commercial-solar-site-concept.jpg" before-src="/commercial-solar-site-before.jpg" />
+
         <section id="services"><div className="wrap">
           <div className="section-head"><div className="eyebrow">What we do</div><h2>Solar for commercial properties</h2><p>We assess your site and electricity usage, then plan a solar installation around your facility’s operating needs.</p></div>
           <div className="cards">{services.map(([icon, title, description]) => <article className="card" key={title}><div className="icon">{icon}</div><h3>{title}</h3><p>{description}</p></article>)}</div>
+        </div></section>
+
+        <section id="process"><div className="wrap">
+          <div className="section-head"><div className="eyebrow">How it works</div><h2>Your solar journey, made simple</h2><p>A clear process helps you make an informed decision before installation begins.</p></div>
+          <div className="process">{steps.map(([label, title, description]) => <div className="step" key={label}><b>{label}</b><h3>{title}</h3><p>{description}</p></div>)}</div>
         </div></section>
 
         <section className="about" id="about"><div className="wrap about-grid">
@@ -127,18 +135,11 @@ function App() {
             <img src="/commercial-rooftop-solar.jpg" alt="Solar panels installed on a commercial storage facility roof" width="1280" height="960" decoding="async" loading="lazy" />
             <figcaption>Reference photo by <a href="https://commons.wikimedia.org/wiki/File:Commercial_Solar_PV.jpg">Roofjockey</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and cropped to fit</figcaption>
           </figure>
-          <div className="about-copy"><div className="eyebrow">About Poornayoga</div><h2>A brighter future starts with a smarter energy choice.</h2><p>Poornayoga Energy Solutions Private Limited plans and installs solar systems for commercial, industrial, and hospitality clients. We support each project from site assessment and system design through installation and commissioning.</p>
+          <div className="about-copy"><div className="eyebrow">About Poornayoga</div><h2>Solar planning starts with how you use your property.</h2><p>Poornayoga Energy Solutions Private Limited plans and installs solar systems for commercial, industrial, and hospitality clients. We support each project from site assessment and system design through installation and commissioning.</p>
             <ul className="ticks"><li>Solutions planned around your site and energy needs</li><li>Clear communication at every project stage</li><li>Focus on quality, safety and responsible execution</li><li>Project planning for commercial, industrial, and hospitality sites</li></ul>
             <a className="btn" href="#contact">Talk to Our Team</a>
           </div>
           <div className="founder"><div><div className="eyebrow">Meet the Founder</div><h3>Varun</h3><p>Founder · Poornayoga Energy Solutions Private Limited</p><p>Focused on delivering reliable solar installations for companies and large hotels.</p><p><strong>Email:</strong> <a href="mailto:varun00333@gmail.com">varun00333@gmail.com</a><br /><strong>Phone:</strong> <a href="tel:+919380588302">+91 93805 88302</a></p></div></div>
-        </div></section>
-
-        <solar-project-concept image-src="/commercial-solar-site-concept.jpg" before-src="/commercial-solar-site-before.jpg" />
-
-        <section id="process"><div className="wrap">
-          <div className="section-head"><div className="eyebrow">How it works</div><h2>Your solar journey, made simple</h2><p>A clear process helps you make an informed decision before installation begins.</p></div>
-          <div className="process">{steps.map(([label, title, description]) => <div className="step" key={label}><b>{label}</b><h3>{title}</h3><p>{description}</p></div>)}</div>
         </div></section>
 
         <section className="cta"><div className="wrap cta-inner"><div><h2>Ready to explore solar?</h2><p>Let’s discuss solar for your company, industrial facility, or hotel.</p></div><a className="btn" href="#contact">Get in Touch</a></div></section>

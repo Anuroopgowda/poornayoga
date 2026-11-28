@@ -8,7 +8,7 @@ class SolarProjectConcept extends HTMLElement {
           <div class="section-head">
             <div class="eyebrow">Project concept</div>
             <h2 id="site-concept-title">How solar could fit your property</h2>
-            <p>Select the building roof or parking area to see how solar could be installed.</p>
+            <p>A roof can generate power. A parking canopy can generate power and shade vehicles. Select either area to see how we would design it for the property.</p>
           </div>
           <figure class="site-concept-figure">
             <div class="site-concept-image">
