@@ -101,11 +101,11 @@ function App() {
 
         <section className="about" id="about"><div className="wrap about-grid">
           <div className="about-visual"><span>Clean power. Complete care.</span></div>
-          <div className="about-copy"><div className="eyebrow">About Poornayoga</div><h2>A brighter future starts with a smarter energy choice.</h2><p>Poornayoga Energy Solutions Private Limited is being built around a simple idea: make clean energy easier to understand and adopt. We aim to bring customers clear guidance, thoughtful system planning and dependable project support.</p>
+          <div className="about-copy"><div className="eyebrow">About Poornayoga</div><h2>A brighter future starts with a smarter energy choice.</h2><p>Poornayoga Energy Solutions is being built around a simple idea: make clean energy easier to understand and adopt. We aim to bring customers clear guidance, thoughtful system planning and dependable project support.</p>
             <ul className="ticks"><li>Solutions planned around your site and energy needs</li><li>Clear communication at every project stage</li><li>Focus on quality, safety and responsible execution</li><li>Support for residential and business requirements</li></ul>
             <a className="btn" href="#contact">Talk to Our Team</a>
           </div>
-          <div className="founder"><div><div className="eyebrow">Meet the Founder</div><h3>Varun</h3><p>Founder · Poornayoga Energy Solutions Private Limited</p><p>Focused on making reliable solar energy solutions more accessible to homes and businesses.</p><p><strong>Email:</strong> <a href="mailto:varun00333@gmail.com">varun00333@gmail.com</a><br /><strong>Phone:</strong> <a href="tel:+919380588302">+91 93805 88302</a></p></div></div>
+          <div className="founder"><div><div className="eyebrow">Meet the Founder</div><h3>Varun</h3><p>Founder · Poornayoga Energy Solutions</p><p>Focused on making reliable solar energy solutions more accessible to homes and businesses.</p><p><strong>Email:</strong> <a href="mailto:varun00333@gmail.com">varun00333@gmail.com</a><br /><strong>Phone:</strong> <a href="tel:+919380588302">+91 93805 88302</a></p></div></div>
         </div></section>
 
         <section id="process"><div className="wrap">
@@ -118,9 +118,9 @@ function App() {
         <section className="contact" id="contact"><div className="wrap">
           <div className="section-head"><div className="eyebrow">Contact us</div><h2>Let's start a conversation</h2><p>Tell us about your solar requirement. Contact our team directly or send an enquiry using the form.</p></div>
           <div className="contact-grid">
-            <div className="contact-info"><h3>Poornayoga Energy Solutions Private Limited</h3><p>Powering a Brighter Tomorrow.</p>
+            <div className="contact-info"><h3>Poornayoga Energy Solutions</h3><p>Powering a Brighter Tomorrow.</p>
               <div className="contact-item"><b>Phone</b><span><a href="tel:+919380588302">+91 93805 88302</a></span></div>
-              <div className="contact-item"><b>Company email</b><span><a href="mailto:PoornayogaEnergySolutionsPrivateLimited@gamil.com">PoornayogaEnergySolutionsPrivateLimited@gamil.com</a></span></div>
+              <div className="contact-item"><b>Company email</b><span><a href="mailto:Poornayogaenergysolutions@gmail.com">Poornayogaenergysolutions@gmail.com</a></span></div>
               <div className="contact-item"><b>Founder</b><span>Varun · <a href="mailto:varun00333@gmail.com">varun00333@gmail.com</a></span></div>
               <div className="contact-item"><b>Office</b><span>Karnataka, India · Contact us for service locations</span></div>
             </div>
@@ -138,7 +138,7 @@ function App() {
         </div></section>
       </main>
 
-      <footer><div className="wrap foot"><div><a className="brand" href="#home" aria-label="Poornayoga Energy home"><img className="brand-logo" src="/logo.jpg" alt="Poornayoga Energy — Powering a Brighter Tomorrow" /></a><p>© {new Date().getFullYear()} Poornayoga Energy Solutions Private Limited. All rights reserved.</p></div><div className="foot-links"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></footer>
+      <footer><div className="wrap foot"><div><a className="brand" href="#home" aria-label="Poornayoga Energy home"><img className="brand-logo" src="/logo.jpg" alt="Poornayoga Energy — Powering a Brighter Tomorrow" /></a><p>© {new Date().getFullYear()} Poornayoga Energy Solutions. All rights reserved.</p></div><div className="foot-links"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></footer>
     </>
   );
 }
