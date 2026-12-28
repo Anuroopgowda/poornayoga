@@ -24,6 +24,21 @@ const steps = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [estimate, setEstimate] = useState({ property: "Home", bill: "₹3,000–₹5,000", roof: "Own roof" });
+  const [showRecommendation, setShowRecommendation] = useState(false);
+  const billBands = {
+    "Below ₹1,500": [500, 1500],
+    "₹1,500–₹3,000": [1500, 3000],
+    "₹3,000–₹5,000": [3000, 5000],
+    "₹5,000–₹8,000": [5000, 8000],
+    "₹8,000–₹12,000": [8000, 12000],
+    "Above ₹12,000": [12000, 20000],
+  };
+  const [billLow, billHigh] = billBands[estimate.bill];
+  const averageBill = (billLow + billHigh) / 2;
+  const recommendedKw = Math.max(1, Math.round((averageBill * 0.75 / 8 / 120) * 2) / 2);
+  const monthlyGeneration = recommendedKw * 120;
+  const money = value => `₹${Math.round(value).toLocaleString("en-IN")}`;
   const [status, setStatus] = useState("Your enquiry will be sent securely to our team.");
   const [submitting, setSubmitting] = useState(false);
   const formRef = useRef(null);
@@ -83,12 +98,12 @@ function App() {
           </a>
           <nav id="navlinks" className={`links${menuOpen ? " show" : ""}`}>
             <a href="#project-concept" onClick={closeMenu}>Project Concept</a>
+            <a href="#estimate" onClick={closeMenu}>Solar Recommendation</a>
             <a href="#services" onClick={closeMenu}>Services</a>
             <a href="#process" onClick={closeMenu}>Our Process</a>
             <a href="#about" onClick={closeMenu}>About</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
           </nav>
-          <a className="btn" href="#contact">Get a Quote</a>
           <button className="menu" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>☰</button>
         </div>
       </header>
@@ -118,6 +133,29 @@ function App() {
         </div></div>
 
         <solar-project-concept image-src="/commercial-solar-site-concept.jpg" before-src="/commercial-solar-site-before.jpg" />
+
+        <section className="recommendation" id="estimate"><div className="wrap recommendation-shell">
+          <div className="section-head"><div className="eyebrow">A simple place to start</div><h2>Get a solar recommendation</h2><p>Share a few details for an initial direction. A site assessment is needed to confirm system size, savings, and suitability.</p></div>
+          <div className="recommendation-fields">
+            <label>Property type<select value={estimate.property} onChange={event => setEstimate({ ...estimate, property: event.target.value })}><option>Home</option><option>Apartment</option><option>Shop or office</option><option>Factory or commercial building</option><option>Hotel</option></select></label>
+            <label>Monthly electricity bill<select value={estimate.bill} onChange={event => setEstimate({ ...estimate, bill: event.target.value })}><option>Below ₹1,500</option><option>₹1,500–₹3,000</option><option>₹3,000–₹5,000</option><option>₹5,000–₹8,000</option><option>₹8,000–₹12,000</option><option>Above ₹12,000</option></select></label>
+            <label>Roof access<select value={estimate.roof} onChange={event => setEstimate({ ...estimate, roof: event.target.value })}><option>Own roof</option><option>Shared apartment roof</option><option>Rented property</option><option>Not sure</option></select></label>
+            <button className="btn" type="button" onClick={() => setShowRecommendation(true)}>See my recommendation</button>
+          </div>
+          {showRecommendation && <div className="recommendation-result" aria-live="polite">
+            <b>Your initial recommendation</b>
+            <p>For a {estimate.property.toLowerCase()} with a monthly bill of {estimate.bill.toLowerCase()}, a rooftop system around <strong>{recommendedKw} kW</strong> is a useful starting point. {estimate.roof === "Own roof" ? "Your own roof may make the first review more straightforward." : "Roof access and permission should be checked as part of the assessment."}</p>
+            <div className="estimate-metrics">
+              <div><span>Suggested system size</span><strong>{recommendedKw} kW</strong></div>
+              <div><span>Possible generation</span><strong>~{monthlyGeneration} units/month</strong></div>
+              <div><span>Indicative bill reduction</span><strong>{money(billLow * 0.6)}–{money(billHigh * 0.8)}/month</strong></div>
+              <div><span>Possible bill after solar</span><strong>{money(billLow * 0.2)}–{money(billHigh * 0.4)}/month</strong></div>
+              <div><span>Estimated installation</span><strong>{money(recommendedKw * 50000)}–{money(recommendedKw * 70000)}</strong></div>
+            </div>
+            <p className="estimate-note">Planning estimate only. Uses ₹8/unit and about 120 units per kW per month; bill reduction assumes 60–80% offset. Installation estimate is before any eligible subsidy and excludes batteries. Actual output, savings, and price depend on your roof, location, tariff, usage, and grid rules.</p>
+            <a className="btn" href="#contact">Request a site assessment</a>
+          </div>}
+        </div></section>
 
         <section id="services"><div className="wrap">
           <div className="section-head"><div className="eyebrow">What we do</div><h2>Solar for homes and businesses</h2><p>We assess your site and electricity usage, then plan a solar installation around your property’s needs.</p></div>
@@ -183,6 +221,12 @@ function App() {
           </div>
         </div></section>
       </main>
+
+      <div className="floating-actions" aria-label="Quick contact links">
+        <a className="social-button whatsapp" href="https://wa.me/919380588302" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp at +91 93805 88302"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z"/><path d="M9 8.4c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.8 1.2 1.4 2 1.8.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.3.6-.2 1-1 1.5-2 1.6-1.2.1-2.7-.6-4.2-1.9-1.4-1.3-2.2-2.8-2.2-4 0-.5.4-1 .9-1.2Z"/></svg></a>
+        <a className="social-button instagram" href="https://www.instagram.com/poornayogaenergysolutions/" target="_blank" rel="noreferrer" aria-label="Visit Poornayoga on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle className="instagram-dot" cx="17.5" cy="6.8" r="1"/></svg></a>
+        <a className="quote-float" href="#contact">Get a Quote <span aria-hidden="true">↗</span></a>
+      </div>
 
       <footer><div className="wrap foot"><div><a className="brand" href="#home" aria-label="Poornayoga Energy home"><img className="brand-logo" src="/logo.jpg" alt="Poornayoga Energy — Powering a Brighter Tomorrow" /></a><p>© {new Date().getFullYear()} Poornayoga Energy Solutions. All rights reserved.</p></div><div className="foot-links"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></footer>
     </>
