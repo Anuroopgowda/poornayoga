@@ -8,7 +8,7 @@ import "./solar-project-concept.js";
 
 const services = [
   ["☀", "Solar for Large Hotels", "Solar installations planned around hotel electricity demand, available roof space, and day-to-day operations."],
-  ["▦", "Commercial & Industrial Solar", "Solar installations for corporate campuses, warehouses, factories, and other large commercial facilities."],
+  ["▦", "Residential, Commercial & Industrial Solar", "Solar installations for homes, corporate campuses, warehouses, factories, and other properties."],
   ["⚡", "Solar Design & Installation", "We compare ways to use your roof and parking area, then design the panel layout and supporting structures around the needs of your site."],
   ["▤", "Solar System Upgrades", "Discuss system expansion, inverter replacement and improvements to an existing solar setup."],
   ["▣", "Battery Storage", "Explore energy storage options to support backup needs and better energy management."],
@@ -97,7 +97,7 @@ function App() {
         <section className="hero" id="home">
           <div className="wrap hero-grid">
             <div>
-              <div className="eyebrow">Commercial solar design & installation</div>
+              <div className="eyebrow">Residential & Commercial Solar Design and Installation</div>
               <h1>Make more of your <span>property.</span></h1>
               <p>For companies, industrial facilities, and large hotels, our designers look for ways to put existing space to work. We compare rooftop layouts, solar parking canopies, and mounting options to recommend a design that fits your electricity needs and how your property operates.</p>
               <div className="hero-actions">
@@ -106,21 +106,21 @@ function App() {
               </div>
             </div>
             <figure className="solar-photo solar-photo--hero">
-              <img src="/industrial-roof-solar-array.jpg" alt="Aerial view of solar panels covering a large industrial roof" width="1280" height="960" decoding="async" fetchPriority="high" />
+              <img src="/founder-solar-rooftop.png" alt="Solar panels installed across a rooftop in Karnataka" width="960" height="1280" decoding="async" fetchPriority="high" />
             </figure>
           </div>
         </section>
 
         <div className="trust"><div className="wrap trust-grid">
           <div><strong>Hotel & Hospitality Solar</strong><span>For large hotels and resorts</span></div>
-          <div><strong>Commercial Solar</strong><span>For companies and industrial facilities</span></div>
+          <div><strong>Residential & Commercial Solar</strong><span>For homes, companies, and industrial facilities</span></div>
           <div><strong>End-to-End Support</strong><span>From consultation to commissioning</span></div>
         </div></div>
 
         <solar-project-concept image-src="/commercial-solar-site-concept.jpg" before-src="/commercial-solar-site-before.jpg" />
 
         <section id="services"><div className="wrap">
-          <div className="section-head"><div className="eyebrow">What we do</div><h2>Solar for commercial properties</h2><p>We assess your site and electricity usage, then plan a solar installation around your facility’s operating needs.</p></div>
+          <div className="section-head"><div className="eyebrow">What we do</div><h2>Solar for homes and businesses</h2><p>We assess your site and electricity usage, then plan a solar installation around your property’s needs.</p></div>
           <div className="cards">{services.map(([icon, title, description]) => <article className="card" key={title}><div className="icon">{icon}</div><h3>{title}</h3><p>{description}</p></article>)}</div>
         </div></section>
 
@@ -138,24 +138,14 @@ function App() {
           <div className="process">{steps.map(([label, title, description]) => <div className="step" key={label}><b>{label}</b><h3>{title}</h3><p>{description}</p></div>)}</div>
         </div></section>
 
-        <section className="about" id="about"><div className="wrap about-grid">
-          <figure className="solar-photo solar-photo--about">
-            <img src="/commercial-roof-solar-array.jpg" alt="Solar panels installed across commercial rooftops" width="1280" height="960" decoding="async" loading="lazy" />
-          </figure>
-          <div className="about-copy"><div className="eyebrow">About Poornayoga</div><h2>Solar planning starts with how you use your property.</h2><p>Poornayoga Energy Solutions Private Limited plans and installs solar systems for commercial, industrial, and hospitality clients. We support each project from site assessment and system design through installation and commissioning.</p>
-            <ul className="ticks"><li>Solutions planned around your site and energy needs</li><li>Clear communication at every project stage</li><li>Focus on quality, safety and responsible execution</li><li>Project planning for commercial, industrial, and hospitality sites</li></ul>
-            <a className="btn" href="#contact">Talk to Our Team</a>
-          </div>
-          <div className="founder"><div><div className="eyebrow">Meet the Founder</div><h3>Varun</h3><p>Founder · Poornayoga Energy Solutions Private Limited</p><p>Focused on delivering reliable solar installations for companies and large hotels.</p><p><strong>Email:</strong> <a href="mailto:varun00333@gmail.com">varun00333@gmail.com</a><br /><strong>Phone:</strong> <a href="tel:+919380588302">+91 93805 88302</a></p></div></div>
-        </div></section>
-
         <section className="cta"><div className="wrap cta-inner"><div><h2>Ready to explore solar?</h2><p>Let’s discuss solar for your company, industrial facility, or hotel.</p></div><a className="btn" href="#contact">Get in Touch</a></div></section>
 
         <section className="contact" id="contact"><div className="wrap">
-          <div className="section-head"><div className="eyebrow">Contact us</div><h2>Let's start a conversation</h2><p>Tell us about your commercial solar project and the site where you plan to install it.</p></div>
+          <div className="section-head"><div className="eyebrow">Contact us</div><h2>Let's start a conversation</h2><p>Tell us about your residential or commercial solar project and the site where you plan to install it.</p></div>
           <div className="contact-grid">
             <div className="contact-info"><h3>Poornayoga Energy Solutions</h3><p>Powering a Brighter Tomorrow.</p>
               <div className="contact-item"><b>Phone</b><span><a href="tel:+919380588302">+91 93805 88302</a></span></div>
+              <div className="contact-item"><b>Phone</b><span><a href="tel:+917795120577">+91 77951 20577</a></span></div>
               <div className="contact-item"><b>Company email</b><span><a href="mailto:Poornayogaenergysolutions@gmail.com">Poornayogaenergysolutions@gmail.com</a></span></div>
               <div className="contact-item"><b>Founder</b><span>Varun · <a href="mailto:varun00333@gmail.com">varun00333@gmail.com</a></span></div>
               <div className="contact-item"><b>Office</b><span>Karnataka, India · Contact us for service locations</span></div>
@@ -185,7 +175,7 @@ function App() {
                   </div>
                   <p className="field-error" id="phone-error" aria-live="polite" hidden />
                 </div>
-                <div className="field"><label htmlFor="type">Project type</label><select id="type" name="type"><option>Commercial solar</option><option>Hotel and hospitality solar</option><option>Industrial solar</option><option>Battery storage</option><option>Other enquiry</option></select></div>
+                <div className="field"><label htmlFor="type">Project type</label><select id="type" name="type"><option>Residential solar</option><option>Commercial solar</option><option>Hotel and hospitality solar</option><option>Industrial solar</option><option>Battery storage</option><option>Other enquiry</option></select></div>
                 <div className="field full"><label htmlFor="message">Tell us about your requirement</label><textarea id="message" name="message" placeholder="Property location, monthly electricity usage and available roof space" /></div>
                 <div className="field full"><button className="btn" type="submit" disabled={submitting}>{submitting ? "Sending…" : "Submit Enquiry"}</button><p className="form-note" aria-live="polite">{status}</p></div>
               </div>
